@@ -1,35 +1,19 @@
 # Services
 
-## Decision API
+| Service | Job |
+|---------|-----|
+| **decision-api** / **core-api** | Evaluate, rules/GitOps, cases macroservice |
+| **orchestrator** | TransactionSchema ingest rail |
+| **shadow_agent** | LLM forensics when rules request `SHADOW_REVIEW` |
+| **investigation-agent** | Desk copilot + AgentRun (+ decision graph writer) |
+| **graph-service** | Entity graph API + decision context SQLite SoR |
+| **signal-api** | Feature serving + ML scoring |
+| **integration-ingress** | OSINT / Hub / vault |
+| **analytics** | DuckDB/ClickHouse KPIs + trend agent helpers |
+| **frontend** | UI + gateway |
 
-- `/v1/decisions/evaluate`
-- Rule evaluation, ML blending, list checks (whitelist/blacklist/test bypass)
-- Captcha and device signal tags
+Ports: [`docs/docs/guides/service-ports.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/service-ports.md).
 
-## Case API
+MkDocs service pages: `docs/docs/services/`.
 
-- Case lifecycle and workflow automation
-- Dispute and chargeback automation
-- SAR generation and audit history
-
-## Graph Service
-
-- Entity upsert and tagging
-- Subgraph exploration
-- Risk propagation and ring/community analytics
-
-## ML Scoring
-
-- Heuristic baseline scoring
-- Adaptive anomaly detector
-- Feedback hooks from dispute outcomes
-
-## Integration Ingress
-
-- Third-party KYC and enrichment adapters
-- OSINT enrichment sources
-
-## Analytics Sink
-
-- Decision stream ingestion
-- Time-based and entity analytics endpoints
+Decision graph operator guide: [`docs/docs/guides/decision-context-graph.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/decision-context-graph.md).

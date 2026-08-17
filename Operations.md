@@ -1,32 +1,17 @@
 # Operations
 
-## Common Commands
+| Topic | Pointer |
+|-------|---------|
+| Compose profiles / SRE | [`docs/docs/operations/sre-compose-profiles.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/operations/sre-compose-profiles.md) |
+| Desk | `docker-compose.lite.yml` + `docker-compose.fraud-desk.yml` |
+| Graph + decision graph | `docker-compose.graph-wire.yml` + `--profile graph` |
+| Ingest + trend | `docker-compose.v2-ingest.yml` · `--profile trend-tick` |
+| Ports | [`docs/docs/guides/service-ports.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/service-ports.md) |
+| Degraded | [`docs/docs/guides/degraded-operations.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/degraded-operations.md) |
+| Incidents | [`docs/docs/guides/incident-response.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/incident-response.md) |
+| Calibration | [`docs/docs/guides/calibration-ops-runbook.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/calibration-ops-runbook.md) |
+| AI / trend prod | [`docs/docs/guides/repo-productionization-runbook.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/repo-productionization-runbook.md) |
+| Honesty | [`STUB_REGISTER.md`](https://github.com/pamu512/tarka/blob/master/STUB_REGISTER.md) |
+| Common failures | [`docs/docs/operations/runbook-common-failures.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/operations/runbook-common-failures.md) |
 
-```bash
-python tarka.py start
-python tarka.py stop
-python tarka.py status
-python tarka.py logs
-```
-
-## Module Management
-
-```bash
-python tarka.py add --modules <module1,module2>
-python tarka.py remove --modules <module1,module2>
-```
-
-## Upgrade Approach
-
-1. Tag/backup current environment.
-2. Apply updated configuration.
-3. Start in shadow/simulation mode where possible.
-4. Validate health and key decision paths.
-5. Roll forward gradually.
-
-## Production Hygiene
-
-- Rotate API keys and secrets regularly.
-- Use strict network boundaries between services.
-- Monitor decision latency and denial/review rate drift.
-- Keep alerting on ingest failures and queue lag.
+CLI: `python tarka.py install --lite` / `start` / `status`. Trend: `make trend-tick` or `scripts/trend_tick_loop.sh`.

@@ -1,40 +1,39 @@
 # Quickstart
 
-## Prerequisites
-
-- Docker + Docker Compose
-- Python 3.11+
-- Git
-
-## Option 1: Full stack
+## Fraud desk (recommended)
 
 ```bash
-python tarka.py install --full
-python tarka.py start
+git clone https://github.com/pamu512/tarka.git
+cd tarka
+docker compose \
+  -f infra/deploy/docker-compose.lite.yml \
+  -f infra/deploy/docker-compose.fraud-desk.yml \
+  up --build
 ```
 
-## Option 2: Select modules
+Smoke:
 
 ```bash
-python tarka.py install --modules core,cases,graph,ml
-python tarka.py start
+python3 scripts/oss/first_decision_smoke.py
 ```
 
-## Verify
+Health: `GET /api/decisions/v1/health` · `GET /api/cases/v1/health`  
+Evaluate: `POST /api/decisions/v1/decisions/evaluate`
 
-- Decision API health: `GET /api/decisions/v1/health`
-- Case API health: `GET /api/cases/v1/health`
-- Frontend: open the configured local frontend URL
+## Optional rails
 
-## First evaluation example
+| Stack | Compose |
+|-------|---------|
+| Ingest + Shadow | `infra/deploy/docker-compose.v2-ingest.yml` |
+| Trend tick | same + `--profile trend-tick` or `make trend-tick` |
+| Graph + decision accountability | lite + `infra/deploy/docker-compose.graph-wire.yml` + `--profile graph` |
 
-Send a decision request to:
+Decision graph smoke (after graph profile):
 
-`POST /api/decisions/v1/decisions/evaluate`
+```bash
+python3 scripts/oss/decision_context_chain_smoke.py
+```
 
-with:
-- `tenant_id`
-- `event_type`
-- `entity_id`
-- optional `payload`
-- optional `device_context`
+Set `DECISION_GRAPH_ENABLED=1` and `GRAPH_SERVICE_URL` (see [Decision accountability graph](Decision-Accountability-Graph)).
+
+Full write-up: [`docs/docs/quickstart.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/quickstart.md).

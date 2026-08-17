@@ -1,24 +1,40 @@
 # Tarka Wiki
 
-Welcome to the Tarka wiki.
+Short operator mirror of the repo docs hub. **Canonical source:** [`docs/INDEX.md`](https://github.com/pamu512/tarka/blob/master/docs/INDEX.md) in the main repo.
 
-Tarka is an open, modular fraud decisioning stack with:
-- Decision engine (rules + ML + policy)
-- Graph intelligence (entity links and tags)
-- Investigation and case management
-- SDKs (Python, TypeScript, Android, iOS)
-- Streaming, analytics, and compliance tooling
+**Last synced with repo:** 2026-08-17 · track **1.3.0-beta** on `master`.
 
-## Start Here
+## Start here
 
-- [Quickstart](Quickstart)
-- [Architecture](Architecture)
-- [Services](Services)
-- [Rules and Simulation](Rules-and-Simulation)
-- [Security and Compliance](Security-and-Compliance)
-- [Operations](Operations)
+| Page | Purpose |
+|------|---------|
+| [Quickstart](Quickstart) | Lite / fraud-desk → first evaluate |
+| [Architecture](Architecture) | Services, stores, authority |
+| [Services](Services) | What each process does |
+| [Decision accountability graph](Decision-Accountability-Graph) | Evaluate → advise → disposition chains |
+| [Rules and Simulation](Rules-and-Simulation) | Packs, backtest, promote |
+| [Operations](Operations) | Compose profiles, ports, trend tick |
+| [Security and Compliance](Security-and-Compliance) | Disclosure, residency posture |
 
-## Repository
+## Product invariants
 
-- Source code: `pamu512/tarka`
-- Latest release: `v1.0.0`
+- **Prove every signal** — durable audit / graph edges, not vendor scorecards.
+- **`decision-api` decides** — Rust JSON packs via `tarka_rule_engine`.
+- **Shadow / investigation / trend advise** — never silent FLAG→ALLOW or Wasm auto-promote.
+- **Decision graph records accountability** — fail-soft writers; never overrides allow/deny.
+- **Offline / no live-tenant fantasy** — demos and holdouts are local fixtures.
+
+## Canonical docs (repo)
+
+| Doc | Link |
+|-----|------|
+| Hub | [`docs/INDEX.md`](https://github.com/pamu512/tarka/blob/master/docs/INDEX.md) |
+| Quickstart | [`docs/docs/quickstart.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/quickstart.md) |
+| Feature flows | [`docs/docs/guides/feature-data-flows.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/feature-data-flows.md) |
+| Decision graph | [`docs/docs/guides/decision-context-graph.md`](https://github.com/pamu512/tarka/blob/master/docs/docs/guides/decision-context-graph.md) |
+| Honesty | [`STUB_REGISTER.md`](https://github.com/pamu512/tarka/blob/master/STUB_REGISTER.md) |
+| Vision | [`VISION.md`](https://github.com/pamu512/tarka/blob/master/VISION.md) |
+
+**Repo:** [pamu512/tarka](https://github.com/pamu512/tarka)
+
+Maintainers: refresh this wiki from `wiki/` in the repo — `scripts/docs/sync-github-wiki.sh`.
